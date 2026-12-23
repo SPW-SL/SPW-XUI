@@ -1,0 +1,10 @@
+services:
+  spw-xui:
+    build: .
+    image: ghcr.io/spw-sl/spw-xui:latest
+    container_name: spw-xui
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./data:/etc/spw-ui
+      - ./logs:/var/log/spw-ui
