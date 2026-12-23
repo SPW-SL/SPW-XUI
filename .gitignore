@@ -1,0 +1,15 @@
+# Root binaries & build outputs
+/spw-ui
+/spw-ui.exe
+/dist/
+/release_out/
+/stage_*/
+
+# Runtime data
+/data/
+/bin/
+/logs/
+*.db
+*.db-shm
+*.db-wal
+*.log
