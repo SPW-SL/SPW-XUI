@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.23
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+
+      - name: Verify formatting and vet
+        run: go vet ./...
+
+      - name: Run unit tests
+        run: CGO_ENABLED=0 go test -v ./...
+
+      - name: Cross-compile Linux amd64 & arm64 binaries
+        run: |
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/spw-ui-amd64 ./cmd/spw-ui
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/spw-ui-arm64 ./cmd/spw-ui
+          ls -lh dist/
